@@ -1726,47 +1726,47 @@
         });
 
         // ========== PDF MODAL ==========
-        function openPdfModal(pdfUrl, title) {{
+        function openPdfModal(pdfUrl, title) {
             document.getElementById('pdfIframe').src = pdfUrl;
             document.getElementById('pdfModalTitle').textContent = '📄 ' + title;
             document.getElementById('pdfDownloadLink').href = pdfUrl;
             document.getElementById('pdfModal').classList.add('active');
             document.body.style.overflow = 'hidden';
-        }}
+        }
 
-        function closePdfModal() {{
+        function closePdfModal() {
             document.getElementById('pdfModal').classList.remove('active');
             document.getElementById('pdfIframe').src = '';
             document.body.style.overflow = '';
-        }}
+        }
 
         // Close modal with Escape key
-        document.addEventListener('keydown', function(e) {{
-            if (e.key === 'Escape') {{
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
                 closePdfModal();
-            }}
-        }});
+            }
+        });
 
         // Close modal when clicking overlay background
-        document.getElementById('pdfModal').addEventListener('click', function(e) {{
-            if (e.target === this) {{
+        document.getElementById('pdfModal').addEventListener('click', function(e) {
+            if (e.target === this) {
                 closePdfModal();
-            }}
-        }});
+            }
+        });
 
         // Smooth scroll for anchor links (sidebar)
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {{
-            anchor.addEventListener('click', function(e) {{
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
                 e.preventDefault();
                 const targetId = this.getAttribute('href').substring(1);
                 const target = document.getElementById(targetId);
-                if (target) {{
-                    target.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     // Update URL hash without jumping
                     history.pushState(null, null, '#' + targetId);
-                }}
-            }});
-        }});
+                }
+            });
+        });
     </script>
 
 </body>
