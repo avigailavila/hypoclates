@@ -1,0 +1,6 @@
+# Archivos de construcción
+build_landing.py
+
+# Archivos temporales
+*.tmp
+.~lock.*
